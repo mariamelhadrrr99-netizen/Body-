@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: #fbf6f1;
+      color: #4a0e1e;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 48px;
+    }
+    .container { width: 100%; max-width: 430px; }
+
+    /* Lock Screen */
+    #lock-screen {
+      background: #fffdfb;
+      border-radius: 26px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(74, 14, 30, 0.12);
+      margin-top: 60px;
+    }
+    .heart-badge {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: #4a0e1e;
+      color: #fff;
+      font-size: 26px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    #lock-screen h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+    #lock-screen p.subtitle {
+      font-style: italic;
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 24px;
+    }
+    #passcode {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid #4a0e1e;
+      background: #fbf6f1;
+      font-size: 18px;
+      text-align: center;
+      color: #4a0e1e;
+      font-family: inherit;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .hint {
+      font-style: italic;
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+    button.open-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: #4a0e1e;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #error-msg {
+      color: #a11a2b;
+      font-size: 15px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    /* Main Content */
+    #main-content { display: none; }
+    .card {
+      background: #fffdfb;
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 26px rgba(74, 14, 30, 0.09);
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .photo-box {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f2e8df;
+      aspect-ratio: 3 / 4;
+    }
+    .photo-box img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .best-photo-box {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f2e8df;
+    }
+    .best-photo-box img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .love-note {
+      font-size: 19px;
+      line-height: 1.65;
+      color: #4a0e1e;
+    }
+    .video-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+      box-shadow: 0 8px 24px rgba(74, 14, 30, 0.15);
+    }
+    .video-frame iframe {
+      width: 100%; height: 100%;
+      border: 0;
+      display: block;
+    }
+    .yt-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #4a0e1e;
+      font-size: 16px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+      <div class="heart-badge">♥</div>
+      <h1>For You</h1>
+      <p class="subtitle">A little space just for us</p>
+      <input id="passcode" type="password" placeholder="Enter passcode" />
+      <p class="hint">Hint: Our secret phrase</p>
+      <button class="open-btn" onclick="unlock()">Open</button>
+      <p id="error-msg"></p>
+    </div>
+
+    <!-- Main Page -->
+    <div id="main-content">
+      <div class="card">
+        <h2 class="section-title">Our Photos</h2>
+        <div class="gallery-grid">
+          <div class="photo-box">
+            <img src="https://i.postimg.cc/C5V1FPzk/10b49574-c0e0-4572-81b8-b828b07b9ef7.jpg" alt="Memory 1" />
+          </div>
+          <div class="photo-box">
+            <img src="https://i.postimg.cc/Gp06gZND/bb172c9b-c01f-48d3-bbc0-df8ae1a76172.jpg" alt="Memory 2" />
+          </div>
+          <div class="photo-box">
+            <img src="https://i.postimg.cc/vmJ8zq7q/5e0f7c95-9989-4c8d-b97e-8873e0267959.jpg" alt="Memory 3" />
+          </div>
+          <div class="photo-box">
+            <img src="https://i.postimg.cc/nLyVkRKS/8039d578-b54d-4bd9-9129-1fcedb341bf2.jpg" alt="Memory 4" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Best Photo</h2>
+        <div class="best-photo-box">
+          <img src="https://i.postimg.cc/Xvd6VVFy/d0dce1c0-824b-4a4d-ad2a-0848aba1f8d6.jpg" alt="Best Photo" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">For You</h2>
+        <p class="love-note">
+          Every moment with you is my favorite memory. Thank you for being my safe place, my happiness, and my favorite person in the whole world. ♥
+        </p>
+      </div>
+
+      <!-- Video Section at the Bottom -->
+      <div class="card">
+        <h2 class="section-title">Our Video</h2>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube.com/embed/tySAHyUhA60?playsinline=1&rel=0"
+            title="Our Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <a class="yt-link" href="https://youtube.com/shorts/tySAHyUhA60?si=ePg859W7438SX_aD" target="_blank" rel="noopener noreferrer">
+          افتح الفيديو على YouTube
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function unlock() {
+      const val = document.getElementById('passcode').value.trim();
+      const err = document.getElementById('error-msg');
+      if (val === 'Love you body') {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        window.scrollTo(0, 0);
+      } else {
+        err.textContent = 'Wrong passcode, try again.';
+      }
+    }
+    document.getElementById('passcode').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') unlock();
+    });
+  </script>
+</body>
+</html>
